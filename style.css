@@ -1,0 +1,301 @@
+/* ========== Temel Ayarlar ========== */
+:root {
+  /* ===== Renkler ===== */
+  --color-primary: #1e3a8a;
+  --color-secondary: #2563eb;
+  --color-accent: #7c3aed;
+  --color-bg: #f7f7fb;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-surface: #ffffff;
+  --color-border: #e5e7eb;
+  --color-error: #dc2626;
+  --color-success: #16a34a;
+
+  /* ===== Spacing ===== */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4rem;     /* 64px */
+
+  /* ===== Radius ===== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ===== Font ===== */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ===== Fluid Typography ===== */
+  --text-sm: clamp(0.875rem, 0.82rem + 0.2vw, 0.95rem);
+  --text-base: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.6vw, 1.35rem);
+  --text-xl: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+  --text-2xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.2rem + 2.5vw, 3.25rem);
+
+  /* ===== Gölge ===== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.12);
+
+  /* ===== Geçiş ===== */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* ========== Erişilebilirlik: Skip Link ========== */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-text);
+  color: var(--color-surface);
+  padding: var(--space-sm) var(--space-md);
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: var(--transition-fast);
+}
+
+.skip-link:focus {
+  left: var(--space-md);
+  top: var(--space-md);
+}
+
+/* ========== Focus Görünürlüğü (çok önemli) ========== */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* ========== Genel Yerleşim ========== */
+header,
+main,
+footer {
+  width: min(1000px, 92%);
+  margin: 0 auto;
+}
+
+header {
+  background: var(--color-surface);
+  margin-top: var(--space-md);
+  padding: var(--space-md) 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+main {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+footer {
+  background: var(--color-surface);
+  padding: var(--space-md) 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ========== Başlıklar ========== */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-sm);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-sm);
+  border-bottom: 2px solid #ececf3;
+  padding-bottom: 0.35rem;
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+/* ========== Navigasyon ========== */
+nav ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--color-text);
+  background: #eef2ff;
+  border: 1px solid #dbe3ff;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+}
+
+nav a:hover {
+  background: #e2eaff;
+}
+
+/* ========== Bölümler ========== */
+section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-md) 1.25rem;
+  margin-bottom: var(--space-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ========== Görseller ========== */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+  border: 1px solid #ddd;
+}
+
+figure {
+  margin: 0 0 var(--space-md) 0;
+}
+
+figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  margin-top: 0.35rem;
+}
+
+/* ========== Proje Kartları ========== */
+article {
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+article:last-child {
+  margin-bottom: 0;
+}
+
+article h3 {
+  margin-bottom: var(--space-sm);
+}
+
+/* ========== Listeler ========== */
+ul {
+  padding-left: 1.25rem;
+}
+
+/* ========== Form Stilleri ========== */
+form {
+  margin-top: var(--space-sm);
+}
+
+form > div {
+  margin-bottom: var(--space-md);
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #cfd4dc;
+  border-radius: var(--radius-md);
+  font: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+small[role="alert"] {
+  display: block;
+  min-height: 1.1em;
+  margin-top: var(--space-xs);
+  color: var(--color-error); /* ileride hata mesajı için hazır */
+  font-size: var(--text-sm);
+}
+
+button[type="submit"] {
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.7rem var(--space-md);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+button[type="submit"]:hover {
+  background: #155fc0;
+}
+
+/* ========== Küçük Ekran Ayarı ========== */
+@media (max-width: 600px) {
+  header,
+  section,
+  footer {
+    padding: 0.9rem;
+  }
+
+  nav ul {
+    gap: var(--space-sm);
+  }
+
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+}

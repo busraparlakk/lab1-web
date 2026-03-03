@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kişisel Portföy | LAB-2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link (Uygulama-3'te aktif kullanacağız) -->
+  <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
+
+  <header>
+    <h1>Ad Soyad</h1>
+    <nav aria-label="Ana navigasyon">
+      <ul>
+        <li><a href="#hakkimda">Hakkımda</a></li>
+        <li><a href="#projeler">Projelerim</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="hakkimda" aria-labelledby="hakkimda-baslik">
+      <h2 id="hakkimda-baslik">Hakkımda</h2>
+
+      <figure>
+        <img
+          src="https://via.placeholder.com/220x220"
+          alt="Profil fotoğrafı için yer tutucu görsel"
+          width="220"
+          height="220"
+        />
+        <figcaption>Profil fotoğrafı (örnek görsel)</figcaption>
+      </figure>
+
+      <p>
+        Merhaba, ben Busra. Yazılım geliştirme, web teknolojileri ve kullanıcı dostu
+        arayüzler üzerine çalışıyorum. Bu sayfa, LAB-2 kapsamında hazırladığım
+        semantik ve erişilebilir kişisel portföy örneğidir.
+      </p>
+
+      <h3>Kullandığım Teknolojiler</h3>
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>React (öğreniyorum)</li>
+        <li>Git & GitHub</li>
+      </ul>
+    </section>
+
+    <section id="projeler" aria-labelledby="projeler-baslik">
+      <h2 id="projeler-baslik">Projelerim</h2>
+
+      <article>
+        <h3>Wheat Disease Diagnostic</h3>
+        <img
+          src="https://via.placeholder.com/500x280"
+          alt="Buğday hastalığı tespit uygulamasının ana sayfa arayüzünü temsil eden yer tutucu görsel"
+          width="500"
+          height="280"
+        />
+        <p>
+          Bu proje, buğday yapraklarındaki hastalıkların görüntü işleme / yapay zeka
+          destekli analizle tespit edilmesini hedefleyen bir web uygulamasıdır.
+        </p>
+        <p><strong>Teknolojiler:</strong> React, FastAPI, Python</p>
+      </article>
+
+      <article>
+        <h3>Restaurant ve Cafe Otomasyonu</h3>
+        <img
+          src="https://via.placeholder.com/500x280"
+          alt="Restoran otomasyonu masa ve sipariş yönetimi ekranını temsil eden yer tutucu görsel"
+          width="500"
+          height="280"
+        />
+        <p>
+          Sipariş, masa ve temel yönetim işlemlerini kolaylaştırmak için geliştirilen
+          masaüstü / yazılım otomasyonu projesi.
+        </p>
+        <p><strong>Teknolojiler:</strong> C#, SQL</p>
+      </article>
+    </section>
+
+    <section id="iletisim" aria-labelledby="iletisim-baslik">
+  <h2 id="iletisim-baslik">İletişim</h2>
+
+  <form action="#" method="post" novalidate>
+    <div>
+      <label for="adSoyad">Ad Soyad</label>
+      <input
+        type="text"
+        id="adSoyad"
+        name="adSoyad"
+        required
+        minlength="3"
+        aria-describedby="adSoyad-hata"
+      />
+      <small id="adSoyad-hata" role="alert"></small>
+    </div>
+
+    <div>
+      <label for="eposta">E-posta</label>
+      <input
+        type="email"
+        id="eposta"
+        name="eposta"
+        required
+        aria-describedby="eposta-hata"
+      />
+      <small id="eposta-hata" role="alert"></small>
+    </div>
+
+    <div>
+      <label for="konu">Konu</label>
+      <select
+        id="konu"
+        name="konu"
+        required
+        aria-describedby="konu-hata"
+      >
+        <option value="">Lütfen seçiniz</option>
+        <option value="proje">Proje İş Birliği</option>
+        <option value="staj">Staj / Kariyer</option>
+        <option value="geri-bildirim">Geri Bildirim</option>
+        <option value="diger">Diğer</option>
+      </select>
+      <small id="konu-hata" role="alert"></small>
+    </div>
+
+    <div>
+      <label for="mesaj">Mesaj</label>
+      <textarea
+        id="mesaj"
+        name="mesaj"
+        rows="5"
+        required
+        minlength="10"
+        aria-describedby="mesaj-hata"
+      ></textarea>
+      <small id="mesaj-hata" role="alert"></small>
+    </div>
+
+    <button type="submit">Gönder</button>
+  </form>
+</section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ad Soyad. Tüm hakları saklıdır.</p>
+  </footer>
+</body>
+</html>

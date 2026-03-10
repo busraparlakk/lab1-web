@@ -12,3 +12,6 @@
   --font-family-sans: system-ui, -apple-system, sans-serif;
   --font-family-mono: 'Fira Code', 'Consolas', monospace;
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+

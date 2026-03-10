@@ -1,0 +1,1184 @@
+WEB T ASARIMI VE
+PROGRAMLAMA
+LAB-4
+T ailwind CSS ·Üretken UI ·Component Y aklaşımı
+İçindekiler
+1 LAB-4 Öğrenme Hedefleri 3
+2 Utility-First CSS Nedir? 3
+2.1 Neden Utility-First? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3 T ailwind CSS Kurulumu ve Y apılandırma 5
+4 T emel Utility Class’lar 7
+5 Responsive Class’lar 9
+6 Dark Mode 11
+7 Component Y aklaşımı: Neden ve Nasıl? 12
+8 Button Component V aryantları 14
+9 Input, Card ve Alert Component’leri 15
+9.1 Input Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+9.2 Card Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+9.3 Alert Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+10 Uygulama: Portföyü T ailwind’e T aşı 20
+11 UI Kit Sayfası Oluşturma 23
+12 Git İş Akışı ve T eslim 26
+13 T eslim Kontrol Listesi ve Değerlendirme Rubriği 27
+13.1 Değerlendirme Rubriği . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+14 Kendini T est Et 28
+1
+W eb T asarımı ve Programlama LAB-4
+15 Ek Kaynaklar ve İleri Okuma 29
+2
+W eb T asarımı ve Programlama LAB-4
+1 LAB-4 Öğrenme Hedefleri
+Önceki laboratuvarlarda geliştirme ortamını kurmuş (LAB-1), semantik ve erişilebilir bir
+HTML iskeleti oluşturmuş (LAB-2) ve bu iskeleti Flexbox/Grid ile responsive hale getir-
+miştin (LAB-3). CSS değişkenleri, fluid typography ve mobile-first breakpoint’lerle design
+token altyapısını da kurmuştun.
+Şimdi sıra CSS yazma hızını dramatik şekilde artırmaya geldi. Bu laboratuvarda
+T ailwind CSS framework’ünü öğrenecek, utility-first yaklaşımla hızlıca UI oluşturacak
+ve kendi component kütüphaneni tasarlayacaksın.
+Bu laboratuvarın sonunda aşağıdaki becerilere sahip olacaksın:
+1. Utility-first CSS mantığını anlamak: Geleneksel CSS yazımı ile utility-first yak-
+laşım arasındaki farkı kavramak ve T ailwind’in felsefesini benimsemek.
+2. T ailwind CSS’i projeye kurmak ve yapılandırmak: Vite + React projesine
+T ailwind v4 entegrasyonu yapmak.
+3. Responsive class’lar kullanmak: T ailwind’in sm: ,md: ,lg: prefix’leri ile mobile-
+first responsive tasarım yapmak.
+4. Dark mode desteği eklemek: dark: prefix’i ile karanlık tema varyantlarını ta-
+nımlamak.
+5. Component yaklaşımıyla UI parçaları üretmek: Button, Input, Card ve Alert
+gibi temel bileşenleri birden fazla varyantla oluşturmak.
+6. Portföy sayfasını T ailwind’e taşımak: LAB-2/3’te saf CSS ile yazdığın portföyü
+T ailwind class’larına dönüştürmek (veya yeni bir landing page üretmek).
+7. UI Kit sayfası oluşturmak: En az 8 component varyantını tek bir sayfada sergi-
+leyen bir UI Kit hazırlamak.
+Benzetme ile Anlama
+LAB-3’te CSS’i “sıfırdan tuğla dökerek” yazdık — her renk, her boşluk, her boyut elle
+tanımlandı. T ailwind CSS ise hazır tuğla seti gibidir: Önceden kesilmiş, standart
+boyutlarda, etiketlenmiş tuğlalar. Sen sadece doğru tuğlayı seçip yerine koyarsın.
+Daha hızlı, daha tutarlı ve daha az hata yaparsın — ama tuğlaların nasıl üretildiğini
+bilmen gerekir (ki LAB-3’te öğrendin).
+Sırada Ne V ar?
+Hedeflerimiz belirlendi. İlk adım olarak “utility-first CSS” kavramını tanıyalım ve
+T ailwind’in neden bu kadar popüler olduğunu anlayalım.
+2 Utility-First CSS Nedir?
+Geleneksel CSS’te bir butonu stillemek için önce bir class adı icat eder, sonra o class’a
+kurallar yazarsın. Utility-first yaklaşımda ise her CSS özelliğine karşılık gelen küçük, tek
+amaçlı class’lar doğrudan HTML’de kullanılır.
+3
+W eb T asarımı ve Programlama LAB-4
+T eorik Arka Plan
+Geleneksel (Semantic CSS) yaklaşım:
+1<button class="btn-primary ">Gonder</ button>
+1/*ayribirCSSdosyasinda */
+2.btn-primary {
+3 background -color: #1E3A8A;
+4 color: white;
+5 padding : 0.5rem 1.5rem;
+6 border-radius: 8px;
+7 font-weight: 600;
+8 border: none;
+9cursor: pointer ;
+10 transition : background -color150ms ease;
+11}
+12.btn-primary: hover{
+13 background -color: #2563EB;
+14}
+Utility-first (T ailwind) yaklaşım:
+1<button class="bg-blue-800text-whitepx-6py-2
+2 rounded -lgfont-semibold border-0
+3 cursor-pointer transition -colors
+4 hover:bg-blue-600">
+5Gonder
+6</ button>
+İkinci örnekte ayrı bir CSS dosyası yazmana gerek yok. Her class tek bir şey yapar:
+bg-blue-800 arka plan rengini, px-6 yatay padding’i, rounded-lg border-radius’u
+belirler.
+2.1 Neden Utility-First?
+T eorik Arka Plan
+A vantajları:
+• Hız: CSS dosyası ile HTML arasında gidip gelmezsin. Stil değişikliği doğrudan
+HTML’de yapılır.
+• İsimlendirme sorunu yok: .card-wrapper-inner-container gibi saçma
+class isimleri icat etmene gerek kalmaz.
+• Ölü kod yok: Kullanılmayan CSS kuralları birikmez. T ailwind yalnızca kullan-
+dığın class’ları üretir (purge/tree-shaking).
+• T utarlılık: Herkes aynı spacing, renk ve boyut skalasını kullanır. “Bu padding
+14px mı 16px mı?” tartışması biter.
+• Responsive ve state varyantları: md:flex-row ,hover:bg-blue-600 ,
+dark:bg-gray-900 gibi prefix’lerle CSS yazmadan responsive, hover ve dark
+mode desteği eklersin.
+Eleştiriler ve yanıtları:
+4
+W eb T asarımı ve Programlama LAB-4
+• “HTML çok kalabalık oluyor” → Doğru, ama modern IDE’ler class’ları katlar ve
+component yaklaşımıyla tekrar azaltılır.
+• “Inline style’dan ne farkı var?” → T ailwind class’ları responsive prefix, hove-
+r/focus state, dark mode, design token tutarlılığı sağlar. Inline style bunların
+hiçbirini yapamaz.
+• “CSS öğrenmeden geçilemez” → Kesinlikle! LAB-3’te saf CSS’i öğrendin. T ail-
+wind, CSS bilginin üzerine inşa edilen bir verimlilik aracıdır , CSS’in yerine
+geçmez.
+Gerçek Hayatta Karşılığı
+Bir aşçı düşün. Önce malzemeleri tek tek tanıması, bıçak tekniklerini öğrenmesi ge-
+rekir (LAB-3 = saf CSS). Sonra mutfak robotu kullanmaya başlar — doğrama, ka-
+rıştırma, hamur yoğurma işleri çok hızlanır. Ama malzemeyi tanımayan biri mutfak
+robotuyla iyi yemek yapamaz. T ailwind da CSS bilen geliştiriciler için bir “mutfak
+robotu”dur.
+Sırada Ne V ar?
+Utility-first felsefesini anladık. Şimdi T ailwind CSS’i projemize kuralım ve yapılandı-
+ralım.
+3 T ailwind CSS Kurulumu ve Y apılandırma
+T ailwind CSS v4 (2024 sonu itibarıyla en güncel sürüm), Vite ile entegre çalışacak şekilde
+tasarlanmıştır. Kurulum oldukça basittir.
+Uygulama Adımı
+Uygulama-1: T ailwind CSS v4 Kurulumu
+1. Mevcut Vite + React projenin klasöründe olduğundan emin ol (LAB-1’de oluş-
+turduğun proje veya yeni bir proje):
+1#Yeniprojeolusturmak istersen :
+2npm create vite@latest lab4-tailwind -- --template react
+3 cdlab4-tailwind
+4npm install
+2. T ailwind CSS v4’ü kur:
+1npm install tailwindcss @tailwindcss/vite
+3.vite.config.js dosyasını güncelle — T ailwind plugin’i ekle:
+1 import { defineConfig } from'vite'
+2 import react from'@vitejs /plugin-react'
+3 import tailwindcss from'@tailwindcss /vite'
+4
+5 export default defineConfig({
+6plugins: [
+7react(),
+5
+W eb T asarımı ve Programlama LAB-4
+8tailwindcss(),
+9],
+10})
+4. Ana CSS dosyanı ( src/index.css ) güncelle — en üste T ailwind import’unu
+ekle:
+1@import "tailwindcss ";
+5. Projeyi çalıştır ve test et:
+1npm run dev
+Uygulama Adımı
+Uygulama-2: T ailwind Y apılandırması — Özel T ema
+T ailwind v4’te tema özelleştirmesi doğrudan CSS dosyasında @theme direktifi ile ya-
+pılır. LAB-3’teki design token’larını T ailwind’e taşıyalım:
+1@import "tailwindcss ";
+2
+3@theme {
+4-- color-primary: #1E3A8A;
+5-- color-secondary: #2563EB;
+6-- color-accent: #7C3AED;
+7-- color-surface: #F9FAFB;
+8-- color-muted: #6B7280;
+9-- color-error: #DC2626;
+10-- color-success: #16A34A;
+11
+12-- font-family-sans: system-ui, -apple-system,
+13 sans-serif;
+14-- font-family-mono: 'FiraCode','Consolas ',
+15 monospace;
+16}
+Bu tanımlamadan sonra bg-primary ,text-secondary ,font-sans gibi class’lar oto-
+matik olarak kullanılabilir hale gelir.
+Dikkat – Sık Y apılan Hatalar
+• T ailwind v4, v3’ten farklı bir yapılandırma sistemine sahiptir. Eski
+tailwind.config.js dosyası v4’te artık gerekmez ; her şey CSS içinde
+@theme ile yapılır.
+•@import "tailwindcss" satırı CSS dosyasının en üstünde olmalıdır. Altına
+kendi özel kurallarını yazabilirsin.
+• T ailwind class’ları çalışmıyorsa: (1) npm run dev ’i yeniden başlat, (2) @import
+"tailwindcss" satırının mevcut olduğunu kontrol et, (3) Vite config’inde plu-
+gin’in eklendiğinden emin ol.
+6
+W eb T asarımı ve Programlama LAB-4
+Derinlemesine Anlama
+T ailwind Nasıl Çalışır? (Perde Arkası)
+T ailwind bir build-time aracıdır. Projeni derlerken (veya dev sunucusu çalışırken):
+1. Tüm kaynak dosyalarını (HTML, JSX, TSX) tarar.
+2. Kullanılan class isimlerini tespit eder (örn. bg-blue-800 ,md:flex-row ).
+3. Y alnızca bu class’lar için CSS kuralları üretir.
+4. Kullanılmayan class’lar hiç üretilmez — bu sayede final CSS dosyası çok küçük
+olur (genelde 10–30 KB).
+Bu, LAB-3’te yazdığın saf CSS’ten farklıdır: Orada tüm kurallar her zaman yüklenir.
+T ailwind’de yalnızca ihtiyacın olan kurallar var olur.
+Sırada Ne V ar?
+Kurulum tamam, tema özelleştirmesini yaptık. Şimdi T ailwind’in en temel utility
+class’larını öğrenelim — spacing, renk, tipografi, border ve gölge.
+4 T emel Utility Class’lar
+T ailwind’de her CSS özelliğine karşılık gelen bir class ailesi vardır. Aşağıda en sık kulla-
+nılan kategorileri ve class isimlerini öğreneceksin.
+T eorik Arka Plan
+1. Spacing (Boşluk): p-* (padding), m-* (margin), gap-*
+T ailwind’in varsayılan spacing skalası 4px çarpanlarına dayanır:
+Class Değer Piksel
+p-0 0 0px
+p-1 0.25rem 4px
+p-2 0.5rem 8px
+p-4 1rem 16px
+p-6 1.5rem 24px
+p-8 2rem 32px
+p-12 3rem 48px
+p-16 4rem 64px
+Yön belirtme: px-* (sol+sağ), py-* (üst+alt), pt-* (üst),pb-* (alt),pl-* (sol),
+pr-* (sağ). Margin için aynı mantık: mx-* ,my-* ,mt-* , vb.
+2. Renk: bg-* (arka plan), text-* (metin),border-* (kenarlık)
+T ailwind’in renk paleti 50–950 tonlarından oluşur:
+bg-blue-50 (çok açık) →bg-blue-500 (orta) →bg-blue-950 (çok koyu)
+Y aygın renkler: slate ,gray ,zinc ,red ,orange ,amber ,yellow ,lime ,green ,
+emerald ,teal ,cyan ,sky ,blue ,indigo ,violet ,purple ,fuchsia ,pink ,rose .
+3. Tipografi:
+• F ont boyutu: text-sm ,text-base ,text-lg ,text-xl ,text-2xl ,text-3xl ,
+text-4xl
+• F ont ağırlığı: font-light ,font-normal ,font-medium ,font-semibold ,
+font-bold
+7
+W eb T asarımı ve Programlama LAB-4
+• Satır yüksekliği: leading-tight ,leading-normal ,leading-relaxed
+• Hizalama: text-left ,text-center ,text-right
+4. Border ve Radius:
+• Kenarlık: border ,border-2 ,border-4 (kalınlık)
+• Kenarlık rengi: border-gray-300 ,border-blue-500
+• Radius: rounded-sm ,rounded ,rounded-md ,rounded-lg ,rounded-xl ,
+rounded-full
+5. Gölge: shadow-sm ,shadow ,shadow-md ,shadow-lg ,shadow-xl
+6. Layout:
+• Display:flex ,grid ,block ,inline-block ,hidden
+• Flex:flex-row ,flex-col ,flex-wrap ,items-center ,justify-between ,
+gap-4
+• Grid:grid-cols-2 ,grid-cols-3 ,grid-cols-4 ,col-span-2
+• Boyut:w-full ,w-1/2 ,w-auto ,h-screen ,max-w-4xl
+Uygulama Adımı
+Uygulama-3: İlk T ailwind Bileşeni
+App.jsx dosyasını açıp mevcut içeriği sil ve aşağıdaki basit kartı yaz:
+1<div class="min-h-screen bg-gray-50flex
+2 items-center justify -center p-4">
+3<div class="bg-whiterounded -xlshadow-lg
+4 max-w-smw-fullp-6">
+5<h1 class="text-2xlfont-boldtext-gray-900
+6 mb-2">
+7 Merhaba Tailwind!
+8</ h1>
+9<p class="text-gray-600mb-4">
+10 Bu benim ilk Tailwind CSS şbileenim.
+11 Her classtek bir is yapar.
+12 </ p>
+13 <button class="bg-blue-600text-whitepx-4
+14 py-2rounded -lgfont-medium
+15 hover:bg-blue-700
+16 transition -colors">
+17 Devam Et
+18 </ button>
+19</ div>
+20</ div>
+T arayıcıda açıp sonucu gör. Hiçbir CSS dosyası yazmadın ama stillenmiş bir kart elde
+ettin!
+Dikkat – Sık Y apılan Hatalar
+• T ailwind class’ları ezberlenmez , zamanla kas hafızasına yerleşir. İlk hafta
+sürekli dokümantasyona bakman normal. https://tailwindcss.com/docs en
+iyi referans.
+8
+W eb T asarımı ve Programlama LAB-4
+• VS Code kullanıyorsan T ailwind CSS IntelliSense eklentisini mutlaka kur.
+Class isimlerini otomatik tamamlar ve hover’da CSS çıktısını gösterir.
+• T ailwind class sıralaması önemlidir (okunabilirlik için). Önerilen sıra: layout →
+boyut → spacing → tipografi → renk→ border → efekt→ state. Prettier
+plugin for T ailwind bu sıralamayı otomatik yapar.
+Sırada Ne V ar?
+T emel class’ları öğrendik. Şimdi T ailwind’in en güçlü özelliklerinden birine geçelim:
+responsive prefix’ler .
+5 Responsive Class’lar
+LAB-3’te media query’ler yazarak responsive tasarım yapmıştın. T ailwind’de aynı şeyi
+prefix’ler ile doğrudan HTML’de yaparsın — ayrı media query yazmana gerek kalmaz.
+T eorik Arka Plan
+T ailwind’in responsive prefix’leri mobile-first çalışır (LAB-3’teki min-width man-
+tığı):
+Prefix Min-width CSS Karşılığı
+(yok) 0px V arsayılan (mobil)
+sm: 640px @media (min-width: 640px)
+md: 768px @media (min-width: 768px)
+lg: 1024px @media (min-width: 1024px)
+xl: 1280px @media (min-width: 1280px)
+2xl: 1536px @media (min-width: 1536px)
+Kullanım:
+1<!--Mobilde dikey,tablette yatayduzen-->
+2<div class="flexflex-colmd:flex-rowgap-4">
+3
+4<!--Mobilde tamgenislik ,masaustunde 1/3-->
+5<aside class="w-fulllg:w-1/3bg-gray-100p-4">
+6Sidebar
+7</ aside>
+8
+9<!--Gerikalanalan-->
+10<main class="flex-1p-4">
+11 Ana icerik
+12</ main>
+13</ div>
+Bu kod şu anlama gelir:
+• Mobil (0–767px): flex-col → elemanlar dikey yığılır, w-full → sidebar tam
+genişlik.
+• T ablet (768px+): md:flex-row → elemanlar yatay dizilir.
+• Masaüstü (1024px+): lg:w-1/3 → sidebar genişliğin 1/3’ünü alır.
+9
+W eb T asarımı ve Programlama LAB-4
+Uygulama Adımı
+Uygulama-4: Responsive Grid
+Proje kartlarını responsive bir grid içinde göster:
+1<section class="px-4py-12max-w-6xlmx-auto">
+2<h2 class="text-3xlfont-boldtext-center mb-8">
+3Projelerim
+4</ h2>
+5
+6<!--Mobil:1sutun,Tablet:2sutun,Desktop :3-->
+7<div class="gridgrid-cols-1sm:grid-cols-2
+8 lg:grid-cols-3gap-6">
+9
+10 <article class="bg-whiterounded -lgshadow-md
+11 overflow -hidden">
+12 <imgsrc="proje1.jpg"alt="E-Ticaret "
+13 class="w-fullh-48object-cover"/>
+14 <div class="p-4">
+15 <h3 class="font-semibold text-lgmb-2">
+16 E-Ticaret Sitesi</ h3>
+17 <p class="text-gray-600text-sm">
+18 React ve Node.js ile.</ p>
+19 </ div>
+20 </ article >
+21
+22 <!--Digerkartlar ayniyapiyla ...-->
+23</ div>
+24</ section >
+LAB-3’te aynı düzeni Grid + media query ile yapmıştın. T ailwind’de grid-cols-1
+sm:grid-cols-2 lg:grid-cols-3 ile 3 kelimede halloldu!
+Derinlemesine Anlama
+Responsive Prefix Mantığı
+Prefix’siz class tüm ekranlarda geçerlidir. Prefix’li class yalnızca o breakpoint’ten
+itibaren geçerlidir ve daha küçük ekranı ezmez .
+Örnek:text-sm md:text-base lg:text-lg
+• 0–767px: text-sm geçerli.
+• 768–1023px: md:text-base devreye girer, text-sm ’yi ezer.
+• 1024px+: lg:text-lg devreye girer, md:text-base ’i ezer.
+Bu tam olarak LAB-3’teki mobile-first min-width mantığıdır — sadece sözdizimi
+farklı.
+Sırada Ne V ar?
+Responsive class’ları öğrendik. Şimdi kullanıcı deneyimini bir adım ileri taşıyacak
+özelliğe geçelim: dark mode .
+10
+W eb T asarımı ve Programlama LAB-4
+6 Dark Mode
+Karanlık tema (dark mode) artık bir lüks değil, kullanıcı beklentisidir. T ailwind’de dark
+mode desteği dark: prefix’i ile sağlanır.
+T eorik Arka Plan
+T ailwind Dark Mode Stratejileri:
+1. Sistem tercihi (varsayılan): Kullanıcının işletim sistemi temasına göre oto-
+matik geçiş. CSS prefers-color-scheme media query’si kullanılır.
+2. Manuel geçiş (selector): HTML’de <html class="dark"> ekleyerek JavaSc-
+ript ile kontrol edilir. Kullanıcıya tema değiştirme butonu sunulur.
+Kullanım:
+1<div class="bg-whitedark:bg-gray-900
+2 text-gray-900dark:text-gray-100">
+3
+4<h1 class="text-blue-800dark:text-blue-300">
+5Baslik
+6</ h1>
+7
+8<p class="text-gray-600dark:text-gray-400">
+9Bu metin karanlik temada acik gri olur.
+10</ p>
+11
+12<button class="bg-blue-600dark:bg-blue-500
+13 text-whitehover:bg-blue-700
+14 dark:hover:bg-blue-400">
+15 Buton
+16</ button>
+17</ div>
+Her eleman için hem açık hem karanlık tema renklerini tanımla. dark: prefix’i yal-
+nızca karanlık tema aktifken devreye girer.
+Uygulama Adımı
+Uygulama-5: Dark Mode T oggle Ekle
+1. T ailwind v4’te selector stratejisi için CSS’e ekle:
+1@import "tailwindcss ";
+2
+3@custom-variant dark(&:where(. dark, . dark*));
+2. Basit bir tema değiştirme butonu oluştur:
+1<button
+2onclick= "document .documentElement
+3 .classList .toggle('dark')"
+4 class="fixedtop-4right-4z-50
+5 bg-gray-200dark:bg-gray-700
+6 text-gray-800dark:text-gray-200
+7 p-2rounded -fullshadow-lg
+11
+W eb T asarımı ve Programlama LAB-4
+8 hover:scale-110transition -transform "
+9aria- label="Temadegistir ">
+10<!--Aciktemada ay,karanlik temada gunes-->
+11<span class="dark:hidden">&#9790;</ span>
+12<span class="hidden dark:inline">&#9728;</ span>
+13</ button>
+3. Sayfadaki tüm bileşenlere dark: varyantlarını ekle: arka plan, metin rengi, ke-
+narlık, gölge.
+Dikkat – Sık Y apılan Hatalar
+• Dark mode eklerken sadece arka planı karartmak yetmez. Metin rengi, ke-
+narlık rengi, gölge, input arka planı, placeholder rengi — hepsinin dark varyantı
+olmalıdır.
+• Renk kontrastını her iki temada da kontrol et. Açık temada okunaklı olan metin,
+karanlık temada kaybolabilir (veya tam tersi).
+•dark: prefix’i hover: ,focus: gibi prefix’lerle birleştirilebilir:
+dark:hover:bg-blue-400 . Sıra önemlidir.
+Sırada Ne V ar?
+Dark mode ile temamızı zenginleştirdik. Şimdi en önemli konuya geçelim: Compo-
+nent yaklaşımı . A ynı buton stilini 15 yere kopyalamak yerine nasıl tek bir bileşen
+oluştururuz?
+7 Component Y aklaşımı: Neden ve Nasıl?
+Utility-first CSS’in bir dezavantajı, aynı class kombinasyonunu birden fazla yerde tekrar
+etmektir. A ynı buton stilini 10 farklı yerde kullandığını düşün — biri değiştiğinde 10 yeri
+güncellemen gerekir. Component yaklaşımı bu sorunu çözer.
+T eorik Arka Plan
+Component yaklaşımında iki strateji vardır:
+1. React Component’i ile soyutlama (önerilen):
+T ekrar eden class’ları bir React bileşenine sararız:
+1//components /Button.jsx
+2 export default function Button({
+3 children ,
+4variant = "primary ",
+5size = "md",
+6... props
+7}) {
+8 constbase = `inline-flexitems-center
+9justify -center font-medium rounded -lg
+10 transition -colors focus:outline -none
+11 focus:ring-2focus:ring-offset-2`;
+12
+W eb T asarımı ve Programlama LAB-4
+12
+13 constvariants = {
+14 primary: `bg-blue-600text-white
+15 hover:bg-blue-700
+16 focus:ring-blue-500
+17 dark:bg-blue-500dark:hover:bg-blue-400`,
+18 secondary: `bg-gray-200text-gray-800
+19 hover:bg-gray-300
+20 focus:ring-gray-500
+21 dark:bg-gray-700dark:text-gray-200
+22 dark:hover:bg-gray-600`,
+23 danger: `bg-red-600text-white
+24 hover:bg-red-700
+25 focus:ring-red-500
+26 dark:bg-red-500dark:hover:bg-red-400`,
+27 ghost: `bg-transparent text-gray-700
+28 hover:bg-gray-100
+29 focus:ring-gray-400
+30 dark:text-gray-300
+31 dark:hover:bg-gray-800`,
+32};
+33
+34 constsizes = {
+35 sm:"px-3py-1.5text-sm",
+36 md:"px-4py-2text-base",
+37 lg:"px-6py-3text-lg",
+38};
+39
+40 return (
+41 <button
+42 className={ `${base}${variants [variant ]}
+43 ${sizes[size]}`}
+44 {... props}
+45 >
+46 {children }
+47 </button>
+48);
+49}
+Kullanımı:
+1<Button variant= "primary "size="lg">Kaydet</ Button>
+2<Button variant= "secondary ">Iptal</ Button>
+3<Button variant= "danger"size="sm">Sil</ Button>
+4<Button variant= "ghost">Detay</ Button>
+2. CSS’te @apply ile soyutlama (dikkatli kullan):
+1@layer components {
+2.btn-primary {
+3@apply bg-blue-600 text-white px-4 py-2
+4 rounded-lg font-medium
+13
+W eb T asarımı ve Programlama LAB-4
+5 hover:bg-blue-700 transition -colors;
+6}
+7}
+@apply , T ailwind class’larını geleneksel CSS class’ına dönüştürür. Ancak T ailwind
+ekibi bunu nadiren kullanmayı önerir — React component yaklaşımı daha güçlü ve
+esnektir.
+Derinlemesine Anlama
+Component V aryantları Neden Önemli?
+İyi bir component kütüphanesi varyant (variant) sistemi sunar:
+• Renk varyantı: primary , secondary , danger, success, warning, ghost
+• Boyut varyantı: sm, md, lg
+• Durum varyantı: disabled, loading
+• Şekil varyantı: solid (dolgulu), outline (çerçeveli), ghost (şeffaf)
+Bu varyant kombinasyonları “component varyantı” sayılır. Örneğin:
+• Primary + Medium + Solid = 1 varyant
+• Danger + Small + Outline = 1 varyant
+• Ghost + Large + Disabled = 1 varyant
+Sırada Ne V ar?
+Component yaklaşımının felsefesini anladık. Şimdi Button’dan başlayarak 4 temel
+bileşenimizi oluşturacağız.
+8 Button Component V aryantları
+Button, en temel ve en çok kullanılan UI bileşenidir. İyi bir Button component’i birden
+fazla renk, boyut ve stil varyantını desteklemelidir.
+Uygulama Adımı
+Uygulama-6: Button Component — 4 Renk × 3 Boyut
+src/components/Button.jsx dosyası oluştur ve Bölüm 7’deki kodu uygula. Ardın-
+dan UI Kit sayfasında tüm varyantları sergile:
+1<section class="space-y-8p-8">
+2<h2 class="text-2xlfont-bold">Button</ h2>
+3
+4<!--Boyutvaryantlari -->
+5<div class="flexflex-wrapitems-endgap-4">
+6<Button size="sm">Kucuk</ Button>
+7<Button size="md">Orta</ Button>
+8<Button size="lg">Buyuk</ Button>
+9</ div>
+10
+11<!--Renkvaryantlari -->
+12<div class="flexflex-wrapgap-4">
+14
+W eb T asarımı ve Programlama LAB-4
+13 <Button variant= "primary ">Primary</ Button>
+14 <Button variant= "secondary ">Secondary</ Button>
+15 <Button variant= "danger">Danger</ Button>
+16 <Button variant= "ghost">Ghost</ Button>
+17</ div>
+18
+19<!--Disabled durumu -->
+20<div class="flexflex-wrapgap-4">
+21 <Button variant= "primary "disabled
+22 class="opacity -50cursor-not-allowed ">
+23 Disabled
+24 </ Button>
+25</ div>
+26</ section >
+Dikkat – Sık Y apılan Hatalar
+• Button’da focus:ring-* class’ını asla kaldırma. Bu, klavye kullanıcılarının
+butonun focus’ta olduğunu görmesini sağlar (LAB-2’deki erişilebilirlik kuralı).
+•disabled durumda butona opacity-50 cursor-not-allowed ekle ve
+pointer-events-none ile tıklamayı engelle.
+• Buton içinde ikon kullanıyorsan, ikonun erişilebilirliğini sağla:
+aria-hidden="true" (dekoratif ikon) veya aria-label (tek başına an-
+lam taşıyan ikon buton).
+Sırada Ne V ar?
+Button component’i tamam. Şimdi diğer üç temel bileşeni oluşturalım: Input, Card
+ve Alert.
+9 Input, Card ve Alert Component’leri
+Her UI kütüphanesinin olmazsa olmaz bileşenlerinden üçünü daha oluşturacağız. Her biri
+birden fazla varyanta sahip olacak.
+9.1 Input Component
+Uygulama Adımı
+Uygulama-7: Input Component
+src/components/Input.jsx dosyası oluştur:
+1 export default function Input({
+2label,
+3 type="text",
+4error,
+5helpText,
+6id,
+15
+W eb T asarımı ve Programlama LAB-4
+7... props
+8}) {
+9 return (
+10 <div className= "space-y-1">
+11 {label && (
+12 <label htmlFor={id}
+13 className= "blocktext-smfont-medium
+14 text-gray-700
+15 dark:text-gray-300">
+16 {label}
+17 </label>
+18 )}
+19 <input
+20 id={id}
+21 type={ type}
+22 className={ `w-fullpx-3py-2rounded -lg
+23 border transition -colors
+24 focus:outline -nonefocus:ring-2
+25 dark:bg-gray-800dark:text-gray-100
+26 ${error
+27 ?"border-red-500focus:ring-red-500"
+28 :"border-gray-300focus:ring-blue-500"
+29 }
+30 ${props.disabled
+31 ?"bg-gray-100cursor-not-allowed "
+32 :"bg-whitedark:bg-gray-800"
+33 }`}
+34 aria-describedby={
+35 error ? `${id}-error`
+36 : helpText ? `${id}-help`
+37 : undefined
+38 }
+39 {... props}
+40 />
+41 {error && (
+42 <p id={ `${id}-error`} role= "alert"
+43 className= "text-smtext-red-600
+44 dark:text-red-400">
+45 {error}
+46 </p>
+47 )}
+48 {helpText && !error && (
+49 <p id={ `${id}-help`}
+50 className= "text-smtext-gray-500
+51 dark:text-gray-400">
+52 {helpText}
+53 </p>
+54 )}
+55 </div>
+56);
+16
+W eb T asarımı ve Programlama LAB-4
+57}
+V aryantları:
+1<Inputid="name" label="AdSoyad"
+2 placeholder= "AhmetYilmaz"/>
+3<Inputid="email" label="E-posta"type="email"
+4 helpText= "Ornek:ad@mail .com"/>
+5<Inputid="pass" label="Sifre"type="password "
+6 error="Enaz8karakter olmali"/>
+7<Inputid="disabled " label="DevreDisi"
+8 disabled value= "Duzenlenemez "/>
+9.2 Card Component
+Uygulama Adımı
+Uygulama-8: Card Component
+src/components/Card.jsx dosyası oluştur:
+1 export default function Card({
+2title,
+3 children ,
+4image,
+5imageAlt,
+6footer,
+7variant = "elevated ",
+8}) {
+9 constvariants = {
+10 elevated: `bg-whitedark:bg-gray-800
+11 shadow-mdhover:shadow-lg`,
+12 outlined: `bg-whitedark:bg-gray-800
+13 border border-gray-200
+14 dark:border-gray-700`,
+15 filled: `bg-gray-100dark:bg-gray-800`,
+16};
+17
+18 return (
+19 <div className={ `rounded -xloverflow -hidden
+20 transition -shadow ${variants [variant ]}`}>
+21 {image && (
+22 <img src={image} alt={imageAlt || ""}
+23 className= "w-fullh-48object-cover"/>
+24 )}
+25 <div className= "p-5">
+26 {title && (
+27 <h3 className= "text-lgfont-semibold
+28 text-gray-900dark:text-gray-100
+29 mb-2">
+30 {title}
+17
+W eb T asarımı ve Programlama LAB-4
+31 </h3>
+32 )}
+33 <div className= "text-gray-600
+34 dark:text-gray-400">
+35 {children }
+36 </div>
+37 </div>
+38 {footer && (
+39 <div className= "px-5py-3bg-gray-50
+40 dark:bg-gray-900border-t
+41 border-gray-100dark:border-gray-700">
+42 {footer}
+43 </div>
+44 )}
+45 </div>
+46);
+47}
+V aryantları:
+1<Card variant= "elevated " title="ProjeA"
+2 image="proje.jpg"
+3 imageAlt= "Projeekrangoruntusu ">
+4<p>Bu bir elevated (golgelii) kart.</ p>
+5</Card>
+6<Card variant= "outlined " title="ProjeB">
+7<p>Bu bir outlined (cerceveli) kart.</ p>
+8</Card>
+9<Card variant= "filled" title="ProjeC"
+10 footer={< Button size="sm">Detay</ Button>}>
+11<p>Bu bir filled (dolgulu) kart.</ p>
+12</Card>
+9.3 Alert Component
+Uygulama Adımı
+Uygulama-9: Alert Component
+src/components/Alert.jsx dosyası oluştur:
+1 export default function Alert({
+2 children ,
+3variant = "info",
+4title,
+5dismissible = false,
+6onDismiss,
+7}) {
+8 constvariants = {
+9info:`bg-blue-50border-blue-500
+10 text-blue-800dark:bg-blue-950
+18
+W eb T asarımı ve Programlama LAB-4
+11 dark:text-blue-200`,
+12 success: `bg-green-50border-green-500
+13 text-green-800dark:bg-green-950
+14 dark:text-green-200`,
+15 warning: `bg-amber-50border-amber-500
+16 text-amber-800dark:bg-amber-950
+17 dark:text-amber-200`,
+18 error: `bg-red-50border-red-500
+19 text-red-800dark:bg-red-950
+20 dark:text-red-200`,
+21};
+22
+23 return (
+24 <div role= "alert"
+25 className={ `border-l-4rounded -r-lgp-4
+26 ${variants [variant ]}`}>
+27 <div className= "flexjustify -between
+28 items-start">
+29 <div>
+30 {title && (
+31 <p className= "font-semibold mb-1">
+32 {title}
+33 </p>
+34 )}
+35 <p className= "text-sm">{ children }</p>
+36 </div>
+37 {dismissible && (
+38 <button onClick={onDismiss}
+39 className= "ml-4opacity -60
+40 hover:opacity -100"
+41 aria-label= "Kapat">
+42 &#10005;
+43 </button>
+44 )}
+45 </div>
+46 </div>
+47);
+48}
+V aryantları:
+1<Alert variant= "info" title="Bilgi">
+2Formunuz basariyla kaydedildi.
+3</Alert>
+4<Alert variant= "success " title="Basarili ">
+5Islem tamamlandi!
+6</Alert>
+7<Alert variant= "warning " title="Uyari">
+8Oturum 5 dakika sonra sona erecek.
+9</Alert>
+10<Alert variant= "error" title="Hata"dismissible
+19
+W eb T asarımı ve Programlama LAB-4
+11 onDismiss={() => console.log( 'kapatildi ')}>
+12Baglanti kurulamadi. Tekrar deneyin.
+13</Alert>
+Dikkat – Sık Y apılan Hatalar
+• Alert bileşeninde role="alert" eklemeyi unutma — ekran okuyucu bu bölgeyi
+anında sesli okur (LAB-2’den hatırlayın).
+• Dismissible (kapatılabilir) Alert’te kapat butonuna aria-label="Kapat" ekle;
+içinde sadece “X” ikonu varsa ekran okuyucu ne olduğunu bilemez.
+• Dark mode renkleri eklerken kontrast oranını kontrol et. bg-blue-950 +
+text-blue-200 kombinasyonu genelde iyi çalışır.
+Sırada Ne V ar?
+Dört temel bileşenimiz hazır: Button, Input, Card, Alert. Şimdi bunları kullanarak
+portföy sayfamızı T ailwind’e taşıyacağız (veya yeni bir landing page oluşturacağız).
+10 Uygulama: Portföyü T ailwind’e T aşı
+Bu bölümde LAB-2 ve LAB-3’te saf CSS ile yazdığın portföy sayfasının tüm bölümlerini
+T ailwind class’larına dönüştüreceksin. Alternatif olarak, sıfırdan yeni bir landing page de
+üretebilirsin.
+Uygulama Adımı
+Uygulama-10: Portföy Sayfası — T ailwind ile
+Header ve Navigasyon:
+1<ahref="#main-content "
+2 class="sr-onlyfocus:not-sr-only
+3 focus:absolute focus:top-0focus:left-0
+4 bg-blue-800text-whitep-2z-50">
+5Ana icerige atla
+6</ a>
+7
+8<header class="sticky top-0z-40bg-white
+9 dark:bg-gray-900border-b
+10 border-gray-200dark:border-gray-700">
+11<div class="max-w-6xlmx-autopx-4py-3
+12 flexflex-colsm:flex-row
+13 justify -between items-center gap-3">
+14 <h1 class="text-xlfont-boldtext-blue-800
+15 dark:text-blue-300">
+16 Ahmet Yilmaz
+17 </ h1>
+18 <navaria- label="Ananavigasyon ">
+19 <ul class="flexflex-wrapgap-2">
+20
+W eb T asarımı ve Programlama LAB-4
+20 <li>< ahref="#hakkimda "
+21 class="px-3py-1rounded -mdtext-gray-700
+22 dark:text-gray-300
+23 hover:bg-blue-100
+24 dark:hover:bg-gray-800
+25 transition -colors">
+26 Hakkimda</ a></ li>
+27 <li>< ahref="#projeler "
+28 class="px-3py-1rounded -mdtext-gray-700
+29 dark:text-gray-300
+30 hover:bg-blue-100
+31 dark:hover:bg-gray-800
+32 transition -colors">
+33 Projeler</ a></ li>
+34 <li>< ahref="#iletisim "
+35 class="px-3py-1rounded -mdtext-gray-700
+36 dark:text-gray-300
+37 hover:bg-blue-100
+38 dark:hover:bg-gray-800
+39 transition -colors">
+40 Iletisim</ a></ li>
+41 </ ul>
+42 </ nav>
+43</ div>
+44</ header>
+Hakkımda Bölümü:
+1<section id="hakkimda " class="py-16px-4">
+2<div class="max-w-4xlmx-autoflexflex-col
+3 md:flex-rowitems-center
+4 md:items-startgap-8">
+5<figure class="shrink-0">
+6 <imgsrc="profil.jpg"
+7 alt="AhmetYilmaz vesikalik fotografi "
+8 class="w-40h-40rounded -full
+9 object-covershadow-lg"/>
+10 </ figure>
+11 <div>
+12 <h2 class="text-3xlfont-boldtext-gray-900
+13 dark:text-whitemb-4text-center
+14 md:text-left">
+15 Hakkimda
+16 </ h2>
+17 <p class="text-gray-600dark:text-gray-400
+18 mb-4leading -relaxed ">
+19 Frontend gelistirici olarak modern web
+20 teknolojileriyle kullanici dostu
+21 arayuzler olusturuyorum.
+22 </ p>
+23 <ul class="flexflex-wrapgap-2">
+21
+W eb T asarımı ve Programlama LAB-4
+24 <li class="bg-blue-800text-whitepx-3
+25 py-1rounded -fulltext-sm">
+26 React</ li>
+27 <li class="bg-blue-800text-whitepx-3
+28 py-1rounded -fulltext-sm">
+29 TypeScript</ li>
+30 <li class="bg-blue-800text-whitepx-3
+31 py-1rounded -fulltext-sm">
+32 Tailwind</ li>
+33 </ ul>
+34 </ div>
+35</ div>
+36</ section >
+Projelerim Bölümü (Card component’ini kullan):
+1<section id="projeler " class="py-16px-4
+2 bg-gray-50
+3 dark:bg-gray-900">
+4<div class="max-w-6xlmx-auto">
+5<h2 class="text-3xlfont-boldtext-center
+6 text-gray-900dark:text-whitemb-10">
+7 Projelerim
+8</ h2>
+9<div class="gridgrid-cols-1sm:grid-cols-2
+10 lg:grid-cols-3gap-6">
+11 <Card variant= "elevated " title="E-Ticaret "
+12 image="proje1.jpg"
+13 imageAlt= "E-Ticaret anasayfa gorunumu ">
+14 React ve Node.js ile tam kapsamli uygulama.
+15 </Card>
+16 <!--Digerkartlar ...-->
+17 </ div>
+18</ div>
+19</ section >
+İletişim F ormu (Input ve Button component’lerini kullan):
+1<section id="iletisim " class="py-16px-4">
+2<div class="max-w-lgmx-auto">
+3<h2 class="text-3xlfont-boldtext-center
+4 text-gray-900dark:text-whitemb-8">
+5 Iletisim
+6</ h2>
+7<form class="space-y-4">
+8 <Inputid="name" label="AdSoyad"
+9 required />
+10 <Inputid="email" label="E-posta"
+11 type="email"required />
+12 <div class="space-y-1">
+13 <labelhtmlFor= "message "
+14 class="blocktext-smfont-medium
+22
+W eb T asarımı ve Programlama LAB-4
+15 text-gray-700
+16 dark:text-gray-300">
+17 Mesajiniz
+18 </ label>
+19 <textarea id="message "rows="5"required
+20 class="w-fullpx-3py-2rounded -lg
+21 border border-gray-300
+22 focus:ring-2focus:ring-blue-500
+23 focus:outline -none
+24 dark:bg-gray-800
+25 dark:text-gray-100
+26 dark:border-gray-600">
+27 </ textarea >
+28 </ div>
+29 <Button variant= "primary "size="lg"
+30 type="submit">
+31 Gonder
+32 </ Button>
+33 </ form>
+34</ div>
+35</ section >
+F ooter:
+1<footer class="bg-gray-100dark:bg-gray-900
+2 border-tborder-gray-200
+3 dark:border-gray-700
+4 text-center py-6px-4
+5 text-gray-500dark:text-gray-400
+6 text-sm">
+7<p>&copy; 2025 Ahmet Yilmaz.
+8 Tum haklari saklidir.</ p>
+9</ footer>
+Sırada Ne V ar?
+Portföyü T ailwind’e taşıdık. Şimdi tüm bileşenlerimizi tek bir sayfada sergileyen UI
+Kit sayfasını oluşturacağız.
+11 UI Kit Sayfası Oluşturma
+UI Kit, component kütüphaneni görsel olarak belgeleyen bir sayfadır. Her bileşenin
+tüm varyantlarını tek bir yerde gösterir — hem sen hem ekip arkadaşların hangi bileşen-
+lerin mevcut olduğunu hızlıca görür.
+Uygulama Adımı
+Uygulama-11: UI Kit Sayfası — En Az 8 V aryant
+src/pages/UIKit.jsx (veyasrc/UIKit.jsx ) dosyası oluştur:
+23
+W eb T asarımı ve Programlama LAB-4
+1 import Button from'../components /Button';
+2 import Input from'../components /Input';
+3 import Card from'../components /Card';
+4 import Alert from'../components /Alert';
+5
+6 export default function UIKit() {
+7 return (
+8<div className= "min-h-screen bg-white
+9 dark:bg-gray-950p-8space-y-12">
+10
+11 <h1 className= "text-4xlfont-bold
+12 text-gray-900dark:text-white">
+13 UI Kit
+14 </h1>
+15
+16 {/*---BUTTONS ---*/}
+17 <section className= "space-y-4">
+18 <h2 className= "text-2xlfont-semibold
+19 border-bpb-2">Buttons</h2>
+20 {/*Varyant 1:Primary */}
+21 <div className= "flexflex-wrapgap-3">
+22 <Button variant= "primary ">Primary</Button>
+23 <Button variant= "secondary ">
+24 Secondary</Button>
+25 <Button variant= "danger">Danger</Button>
+26 <Button variant= "ghost">Ghost</Button>
+27 </div>
+28 {/*Varyant 2:Boyutlar */}
+29 <div className= "flexflex-wrap
+30 items-endgap-3">
+31 <Button size= "sm">Small</Button>
+32 <Button size= "md">Medium</Button>
+33 <Button size= "lg">Large</Button>
+34 </div>
+35 </section>
+36
+37 {/*---INPUTS ---*/}
+38 <section className= "space-y-4max-w-md">
+39 <h2 className= "text-2xlfont-semibold
+40 border-bpb-2">Inputs</h2>
+41 {/*Varyant 3:Normal */}
+42 <Input id= "ui-name"label="Normal Input"
+43 placeholder= "Birseyyazin..."/>
+44 {/*Varyant 4:Hatali */}
+45 <Input id= "ui-err"label="Hatali Input"
+46 error="Bualanzorunludur "/>
+47 {/*Varyant 5:Helptext*/}
+48 <Input id= "ui-help"label="HelpText"
+49 type="email"
+50 helpText= "E-postaadresinizi girin"/>
+24
+W eb T asarımı ve Programlama LAB-4
+51 {/*Varyant 6:Disabled */}
+52 <Input id= "ui-dis"label="Disabled "
+53 disabled value= "Duzenlenemez "/>
+54 </section>
+55
+56 {/*---CARDS---*/}
+57 <section className= "space-y-4">
+58 <h2 className= "text-2xlfont-semibold
+59 border-bpb-2">Cards</h2>
+60 <div className= "gridgrid-cols-1
+61 sm:grid-cols-2lg:grid-cols-3gap-6">
+62 {/*Varyant 7:Elevated */}
+63 <Card variant= "elevated "
+64 title="Elevated Card">
+65 Golge ile yukseltiilmis kart.
+66 </Card>
+67 {/*Varyant 8:Outlined */}
+68 <Card variant= "outlined "
+69 title="Outlined Card">
+70 Cerceveli kart.
+71 </Card>
+72 <Card variant= "filled"
+73 title="Filled Card">
+74 Dolgulu arka plan.
+75 </Card>
+76 </div>
+77 </section>
+78
+79 {/*---ALERTS ---*/}
+80 <section className= "space-y-4max-w-xl">
+81 <h2 className= "text-2xlfont-semibold
+82 border-bpb-2">Alerts</h2>
+83 <Alert variant= "info"title="Bilgi">
+84 Bilgilendirme mesaji.</Alert>
+85 <Alert variant= "success "title="Basarili ">
+86 Islem tamamlandi.</Alert>
+87 <Alert variant= "warning "title="Uyari">
+88 Dikkat edilmesi gereken durum.</Alert>
+89 <Alert variant= "error"title="Hata"
+90 dismissible>
+91 Bir hata olustu.</Alert>
+92 </section>
+93
+94 </div>
+95);
+96}
+Bu sayfada en az 8 farklı component varyantı sergilenmelidir. Y ukarıdaki ör-
+nekte 8+ varyant mevcut: Primary/Secondary/Danger/Ghost butonlar, Normal/Ha-
+talı/Help/Disabled inputlar, Elevated/Outlined/Filled kartlar, Info/Success/W arnin-
+25
+W eb T asarımı ve Programlama LAB-4
+g/Error alert’ler.
+Dikkat – Sık Y apılan Hatalar
+• UI Kit sayfası sadece teslim için değil, geliştirme sürecinde de faydalıdır.
+Y eni bir bileşen eklediğinde veya var olanı değiştirdiğinde tüm varyantları tek
+bakışta kontrol edersin.
+• Karanlık temada tüm varyantların doğru göründüğünü kontrol et. UI Kit say-
+fasında dark mode toggle butonunu kullanarak iki temayı karşılaştır.
+• Her varyantın altına kısa bir açıklama (ne zaman kullanılacağı) eklersen dokü-
+mantasyon kalitesi artar.
+Sırada Ne V ar?
+UI Kit sayfası hazır. Şimdi tüm çalışmayı Git ile kayıt altına alıp teslim edeceğiz.
+12 Git İş Akışı ve T eslim
+26
+W eb T asarımı ve Programlama LAB-4
+Uygulama Adımı
+Uygulama-12: Git ile Kaydet ve GitHub’a Yükle
+1. Y eni branch aç:
+1git checkout -b feature/tailwind-ui-kit
+2. Adım adım commit at:
+1git add vite.config.js package.json src/index.css
+2git commit -m "feat:install andconfigure Tailwind CSSv4"
+3
+4git add src/components/Button.jsx
+5git commit -m "feat:addButton component withvariants "
+6
+7git add src/components/Input.jsx
+8git commit -m "feat:addInputcomponent witherrorstate"
+9
+10git add src/components/Card.jsx src/components/Alert.jsx
+11git commit -m "feat:addCardandAlertcomponents "
+12
+13git add src/
+14git commit -m "feat:migrate portfolio toTailwind CSS"
+15
+16git add src/pages/UIKit.jsx
+17git commit -m "feat:addUIKitpagewith8+variants "
+18
+19git add src/
+20git commit -m "feat:adddarkmodesupport "
+3. GitHub’a push et:
+1git push -u origin feature/tailwind-ui-kit
+13 T eslim Kontrol Listesi ve Değerlendirme Rubriği
+Kontrol Listesi
+T eslim öncesi kontrol listesi:
+□ T ailwind CSS v4 kurulu ve çalışıyor mu? ( npm run dev ile hata yok)
+□@theme ile özel renk/font tanımlanmış mı?
+□ Responsive prefix’ler ( sm: ,md: ,lg: ) kullanılmış mı?
+□ Dark mode ( dark: ) desteği eklenmiş mi? T oggle butonu çalışıyor mu?
+□ Button component en az 4 renk varyantına sahip mi?
+□ Input component hata durumunu ( error ) destekliyor mu?
+□ Card component en az 2 stil varyantına sahip mi?
+□ Alert component en az 4 renk varyantına sahip mi?
+□ UI Kit sayfasında en az 8 component varyantı sergilenmiş mi?
+□ Portföy sayfası (veya landing page) T ailwind ile stillenmiş mi?
+□ Erişilebilirlik korunmuş mu? ( focus:ring ,aria-label , skip link,
+role="alert" )
+27
+W eb T asarımı ve Programlama LAB-4
+□ En az 3 anlamlı commit atılmış ve branch kullanılmış mı?
+□ GitHub’a push edilmiş mi?
+13.1 Değerlendirme Rubriği
+Kriter Puan Açıklama
+T ailwind kurulum ve yapılandırma 10 v4 entegrasyonu,
+@theme
+Utility-first class kullanımı 10 Doğru ve tutarlı class
+seçimi
+Responsive prefix kullanımı 10 sm:/md:/lg: ile 3 bre-
+akpoint
+Dark mode desteği 10 dark: prefix, toggle
+butonu
+Button component (4+ varyant) 10 Renk + boyut var-
+yantları
+Input component (hata/help/disabled) 10 Erişilebilir form alanı
+Card component (2+ varyant) 10 elevated/outlined/filled
+Alert component (4 renk) 10 info/success/warning/error
+UI Kit sayfası (8+ varyant) 10 Tüm bileşenler tek
+sayfada
+Git iş akışı (branch + commit) 10 En az 3 anlamlı com-
+mit
+T oplam 100
+14 Kendini T est Et
+Kendini T est Et
+Aşağıdaki sorulara kendi cümlelerinle 2–3 satır cevap yazabiliyor musun? Y azamıyor-
+san ilgili bölümü tekrar oku.
+1. Utility-first CSS nedir? Geleneksel (semantic) CSS’ten farkı nedir?
+2. T ailwind’in “inline style’dan farkı ne” sorusuna nasıl cevap verirsin?
+3. T ailwind responsive prefix’leri mobile-first mıdır? md:flex-row ne an-
+lama gelir?
+4. T ailwind’in renk skalasında blue-50 ve blue-950 arasındaki fark nedir?
+5. Dark mode için dark: prefix’i nasıl çalışır? Hangi iki strateji vardır?
+6. Component yaklaşımı neden gereklidir? 10 yerde aynı buton
+class’larını kopyalamak neden sorunludur?
+7. React component’i ile @apply arasındaki fark nedir? Hangisi önerilir?
+8. Button component’inde focus:ring neden önemlidir? Kaldırırsan ne
+olur?
+9. Input component’inde aria-describedby ne işe yarar?
+10. UI Kit sayfası neden faydalıdır? Sadece teslim için mi yoksa geliştirme
+sürecinde de mi?
+28
+W eb T asarımı ve Programlama LAB-4
+15 Ek Kaynaklar ve İleri Okuma
+• T ailwind CSS Dokümantasyonu: https://tailwindcss.com/docs — Resmi ve
+kapsamlı referans. Her class detaylı örneklerle açıklanır.
+• T ailwind Play: https://play.tailwindcss.com — T arayıcıda canlı T ailwind CSS
+denemesi. Kurulum gerektirmez.
+• T ailwind UI: https://tailwindui.com — Profesyonel, erişilebilir component ör-
+nekleri (bazıları ücretsiz).
+• Headless UI: https://headlessui.com — T ailwind ekibinin geliştirdiği erişilebilir,
+stillenmemiş React bileşenleri.
+• Heroicons: https://heroicons.com — T ailwind ekibinin SVG ikon seti. React
+component olarak kullanılabilir.
+• T ailwind CSS IntelliSense: VS Code eklentisi — otomatik tamamlama, hover
+bilgisi, hata tespiti.
+• Prettier Plugin for T ailwind: https://github.com/tailwindlabs/prettier-plugin-tailwindcss
+— Class sıralamasını otomatik düzenler.
+• shadcn/ui: https://ui.shadcn.com — T ailwind + Radix UI tabanlı kopyala-yapıştır
+component kütüphanesi. Component tasarımı için ilham kaynağı.
+W eb T asarımı ve Programlama – LAB-4 Föyü
+29
